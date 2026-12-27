@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pad di Irene</title>
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden;
+    background: #111118; font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: white;
+  }
+  #rotate-msg {
+    display: none; position: fixed; inset: 0; background: #111118; z-index: 999;
+    align-items: center; justify-content: center; font-size: 20px; text-align: center; padding: 20px;
+  }
+  @media (orientation: portrait) { #rotate-msg { display: flex; } }
+
+  #status {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.12); border: 1.5px solid #00E5FF;
+    padding: 6px 16px; border-radius: 20px; font-size: 12px; z-index: 10;
+  }
+  .btn {
+    position: absolute; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: bold; border: 1.5px solid rgba(255,255,255,0.28);
+    transition: transform 0.05s, opacity 0.05s;
+  }
+  .btn.active { opacity: 0.5; transform: scale(0.93); }
+  .trig { width: 15vw; height: 17vh; border-radius: 16px; }
+  .round { width: 13vh; height: 13vh; border-radius: 50%; }
+
+  #btn-mira   { top: 12px; left: 14px; background: rgba(0,229,255,0.25); }
+  #btn-arma-l { top: 12px; left: calc(15vw + 24px); background: rgba(255,215,0,0.28); }
+  #btn-spara  { top: 12px; right: 14px; background: rgba(255,42,133,0.25); }
+  #btn-arma-r { top: 12px; right: calc(15vw + 24px); background: rgba(224,64,251,0.28); }
+
+  #btn-l3     { top: 44vh; left: 3vw; background: rgba(0,229,255,0.28); font-size: 16px; }
+
+  #btn-g      { bottom: 43vh; right: 7.5vw; background: rgba(255,214,0,0.35); }
+  #btn-a      { bottom: 27vh; right: 1.5vw; background: rgba(255,61,0,0.35); }
+  #btn-y      { bottom: 11vh; right: 7.5vw; background: rgba(0,230,118,0.35); }
+  #btn-ric    { bottom: 27vh; right: 13.5vw; background: rgba(170,0,255,0.35); }
+
+  .stick-zone {
+    position: absolute; width: 32vw; height: 52vh; border-radius: 24px;
+  }
+  #zone-left  { top: 22vh; left: 14vw; }
+  #zone-right { bottom: 4vh; right: 21vw; }
+  .stick-base {
+    position: absolute; width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(255,255,255,0.14); pointer-events: none; transform: translate(-50%, -50%);
+  }
+  .stick-knob {
+    position: absolute; width: 54px; height: 54px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+    pointer-events: none; transform: translate(-50%, -50%);
+  }
+  #knob-left  { background: rgba(0,229,255,0.8); }
+  #knob-right { background: rgba(255,42,133,0.8); }
+</style>
+</head>
+
+
+<body>
+<div id="rotate-msg">Ruota l'iPhone in orizzontale per usare il Pad di Irene &#x265F;</div>
+<div id="status">Connessione al Tablet...</div>
+
+<div id="btn-mira" class="btn trig" data-key="MIRA">6</div>
+<div id="btn-arma-l" class="btn trig" data-key="ARMA_L">&#x265E;</div>
+<div id="btn-spara" class="btn trig" data-key="SPARA">7</div>
+<div id="btn-arma-r" class="btn trig" data-key="ARMA_R">&#x265B;</div>
+
+<div id="btn-l3" class="btn round" data-key="CORRI">L3</div>
+
+<div id="btn-g" class="btn round" data-key="PICCONE">G</div>
+<div id="btn-a" class="btn round" data-key="ABBASSA">A</div>
+<div id="btn-y" class="btn round" data-key="SALTA">Y</div>
+<div id="btn-ric" class="btn round" data-key="RICARICA">&#x1F595;&#x1F3FB;</div>
+
+<div id="zone-left" class="stick-zone">
+  <div id="base-left" class="stick-base" style="left:50%;top:50%"></div>
+  <div id="knob-left" class="stick-knob" style="left:50%;top:50%">&#x265F;</div>
+</div>
+<div id="zone-right" class="stick-zone">
+  <div id="base-right" class="stick-base" style="left:50%;top:50%"></div>
+  <div id="knob-right" class="stick-knob" style="left:50%;top:50%">&#x2659;</div>
+</div>
+
+<script>
+const statusEl = document.getElementById('status');
+let lastSent = 0;
+
+function sendCmd(payload) {
+  fetch('/cmd?' + payload, { keepalive: true }).catch(() => {});
+}
+
+setInterval(() => {
+  fetch('/ping').then(r => {
+    if (r.ok) {
+      statusEl.textContent = 'Connesso al Tablet \u265F';
+      statusEl.style.borderColor = '#00E676';
+      statusEl.style.color = '#00E676';
+    }
+  }).catch(() => {
+    statusEl.textContent = 'Riconnessione al Tablet...';
+    statusEl.style.borderColor = '#FF3D00';
+    statusEl.style.color = '#FFFFFF';
+  });
+}, 2000);
+
+document.querySelectorAll('.btn').forEach(btn => {
+  const key = btn.dataset.key;
+  btn.addEventListener('touchstart', e => {
+    e.preventDefault();
+    btn.classList.add('active');
+    sendCmd('b=' + key + '&s=1');
+  }, { passive: false });
+  btn.addEventListener('touchend', e => {
+    e.preventDefault();
+    btn.classList.remove('active');
+    sendCmd('b=' + key + '&s=0');
+  }, { passive: false });
+});
+
+function setupStick(zoneId, baseId, knobId, prefix) {
+  const zone = document.getElementById(zoneId);
+  const base = document.getElementById(baseId);
+  const knob = document.getElementById(knobId);
+  let activeId = null, cx = 0, cy = 0;
+  const maxR = 60;
+
+  zone.addEventListener('touchstart', e => {
+    e.preventDefault();
+    if (activeId !== null) return;
+    const t = e.changedTouches[0];
+    const rect = zone.getBoundingClientRect();
+    activeId = t.identifier;
+    cx = t.clientX - rect.left;
+    cy = t.clientY - rect.top;
+    base.style.left = cx + 'px'; base.style.top = cy + 'px';
+    knob.style.left = cx + 'px'; knob.style.top = cy + 'px';
+  }, { passive: false });
+
+  zone.addEventListener('touchmove', e => {
+    e.preventDefault();
+    for (let t of e.changedTouches) {
+      if (t.identifier === activeId) {
+        const rect = zone.getBoundingClientRect();
+        let dx = (t.clientX - rect.left) - cx;
+        let dy = (t.clientY - rect.top) - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxR) { dx *= maxR / dist; dy *= maxR / dist; }
+        knob.style.left = (cx + dx) + 'px';
+        knob.style.top = (cy + dy) + 'px';
+        const now = Date.now();
+        if (now - lastSent > 18) {
+          lastSent = now;
+          sendCmd(prefix + 'x=' + (dx / maxR).toFixed(2) + '&' + prefix + 'y=' + (dy / maxR).toFixed(2));
+        }
+      }
+    }
+  }, { passive: false });
+
+  const endTouch = e => {
+    for (let t of e.changedTouches) {
+      if (t.identifier === activeId) {
+        activeId = null;
+        base.style.left = '50%'; base.style.top = '50%';
+        knob.style.left = '50%'; knob.style.top = '50%';
+        sendCmd(prefix + 'x=0&' + prefix + 'y=0');
+      }
+    }
+  };
+  zone.addEventListener('touchend', endTouch, { passive: false });
+  zone.addEventListener('touchcancel', endTouch, { passive: false });
+}
+
+setupStick('zone-left', 'base-left', 'knob-left', 'l');
+setupStick('zone-right', 'base-right', 'knob-right', 'r');
+</script>
+</body>
+</html>
+
