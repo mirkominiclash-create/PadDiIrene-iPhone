@@ -13,67 +13,93 @@
     background: #111118; font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: white;
   }
   #rotate-msg {
-    display: none; position: fixed; inset: 0; background: #111118; z-index: 999;
-    align-items: center; justify-content: center; font-size: 20px; text-align: center; padding: 20px;
+    display: none; position: fixed; inset: 0; background: #111118; z-index: 9999;
+    align-items: center; justify-content: center; font-size: 20px; text-align: center; padding: 24px;
   }
   @media (orientation: portrait) { #rotate-msg { display: flex; } }
 
-  #status {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-    background: rgba(255,255,255,0.12); border: 1.5px solid #00E5FF;
-    padding: 6px 16px; border-radius: 20px; font-size: 12px; z-index: 10;
+  #top-bar {
+    position: absolute; top: 14vh; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px; align-items: center; z-index: 20;
   }
+  .pill {
+    background: rgba(255,255,255,0.14); border: 1.5px solid #00E5FF;
+    padding: 5px 14px; border-radius: 20px; font-size: 11px; color: white; white-space: nowrap;
+  }
+  .pill.active-pill { border-color: #00E676; color: #00E676; background: rgba(0,230,118,0.15); }
+
   .btn {
     position: absolute; display: flex; align-items: center; justify-content: center;
-    font-size: 22px; font-weight: bold; border: 1.5px solid rgba(255,255,255,0.28);
-    transition: transform 0.05s, opacity 0.05s;
+    font-size: 20px; font-weight: bold; border: 1.5px solid rgba(255,255,255,0.28);
+    transition: transform 0.05s, opacity 0.05s; z-index: 10;
   }
-  .btn.active { opacity: 0.5; transform: scale(0.93); }
-  .trig { width: 15vw; height: 17vh; border-radius: 16px; }
+  .btn.active { opacity: 0.55; transform: scale(0.94); }
+  .btn.locked { box-shadow: 0 0 16px #00E676; border-color: #00E676; opacity: 0.9; }
+
+  .trig { width: 16vw; height: 18vh; border-radius: 16px; }
   .round { width: 13vh; height: 13vh; border-radius: 50%; }
+  .dpad  { width: 12vh; height: 12vh; border-radius: 50%; background: rgba(255,255,255,0.16); font-size: 16px; }
+  .sys   { width: 7.5vw; height: 9.5vh; border-radius: 50%; background: rgba(255,255,255,0.15); font-size: 15px; }
 
-  #btn-mira   { top: 12px; left: 14px; background: rgba(0,229,255,0.25); }
-  #btn-arma-l { top: 12px; left: calc(15vw + 24px); background: rgba(255,215,0,0.28); }
-  #btn-spara  { top: 12px; right: 14px; background: rgba(255,42,133,0.25); }
-  #btn-arma-r { top: 12px; right: calc(15vw + 24px); background: rgba(224,64,251,0.28); }
+  #btn-mira   { top: 14px; left: 16px; background: rgba(0,229,255,0.25); }
+  #btn-arma-l { top: 14px; left: calc(16vw + 26px); background: rgba(255,215,0,0.28); }
+  #btn-spara  { top: 14px; right: 16px; background: rgba(255,42,133,0.25); }
+  #btn-arma-r { top: 14px; right: calc(16vw + 26px); background: rgba(224,64,251,0.28); }
 
-  #btn-l3     { top: 44vh; left: 3vw; background: rgba(0,229,255,0.28); font-size: 16px; }
+  #btn-mappa  { top: 14px; left: calc(50vw - 8.5vw); }
+  #btn-menu   { top: 14px; left: calc(50vw + 1vw); }
 
-  #btn-g      { bottom: 43vh; right: 7.5vw; background: rgba(255,214,0,0.35); }
-  #btn-a      { bottom: 27vh; right: 1.5vw; background: rgba(255,61,0,0.35); }
-  #btn-y      { bottom: 11vh; right: 7.5vw; background: rgba(0,230,118,0.35); }
-  #btn-ric    { bottom: 27vh; right: 13.5vw; background: rgba(170,0,255,0.35); }
+  #btn-l3     { top: 47vh; left: 3vw; width: 14vh; height: 14vh; background: rgba(0,229,255,0.28); font-size: 16px; }
 
-  .stick-zone {
-    position: absolute; width: 32vw; height: 52vh; border-radius: 24px;
-  }
-  #zone-left  { top: 22vh; left: 14vw; }
-  #zone-right { bottom: 4vh; right: 21vw; }
+  #dp-up      { bottom: 28vh; left: calc(15vw + 12vh); }
+  #dp-dn      { bottom: 4vh;  left: calc(15vw + 12vh); }
+  #dp-lf      { bottom: 16vh; left: 15vw; }
+  #dp-rt      { bottom: 16vh; left: calc(15vw + 24vh); }
+
+  #btn-g      { bottom: 44vh; right: 7.5vw; background: rgba(255,214,0,0.35); }
+  #btn-a      { bottom: 28vh; right: 1.5vw; background: rgba(255,61,0,0.35); }
+  #btn-y      { bottom: 12vh; right: 7.5vw; background: rgba(0,230,118,0.35); }
+  #btn-ric    { bottom: 28vh; right: 13.5vw; background: rgba(170,0,255,0.35); }
+
+  .stick-zone { position: absolute; width: 30vw; height: 44vh; border-radius: 24px; z-index: 5; }
+  #zone-left  { top: 22vh; left: 15vw; }
+  #zone-right { bottom: 4vh; right: 22vw; }
   .stick-base {
     position: absolute; width: 120px; height: 120px; border-radius: 50%;
-    background: rgba(255,255,255,0.14); pointer-events: none; transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.16); pointer-events: none; transform: translate(-50%, -50%);
   }
   .stick-knob {
-    position: absolute; width: 54px; height: 54px; border-radius: 50%;
+    position: absolute; width: 52px; height: 52px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center; font-size: 28px;
     pointer-events: none; transform: translate(-50%, -50%);
   }
-  #knob-left  { background: rgba(0,229,255,0.8); }
-  #knob-right { background: rgba(255,42,133,0.8); }
+  #knob-left  { background: rgba(0,229,255,0.82); }
+  #knob-right { background: rgba(255,42,133,0.82); }
 </style>
 </head>
 
-
 <body>
 <div id="rotate-msg">Ruota l'iPhone in orizzontale per usare il Pad di Irene &#x265F;</div>
-<div id="status">Connessione al Tablet...</div>
+
+<div id="top-bar">
+  <div id="status" class="pill">Connessione al Tablet...</div>
+  <div id="btn-sensors" class="pill">Attiva Polso + Vol</div>
+</div>
 
 <div id="btn-mira" class="btn trig" data-key="MIRA">6</div>
 <div id="btn-arma-l" class="btn trig" data-key="ARMA_L">&#x265E;</div>
 <div id="btn-spara" class="btn trig" data-key="SPARA">7</div>
 <div id="btn-arma-r" class="btn trig" data-key="ARMA_R">&#x265B;</div>
 
+<div id="btn-mappa" class="btn sys" data-key="MAPPA">&#x1F5FA;&#xFE0F;</div>
+<div id="btn-menu" class="btn sys" data-key="MENU">&#x2630;</div>
+
 <div id="btn-l3" class="btn round" data-key="CORRI">L3</div>
+
+<div id="dp-up" class="btn dpad" data-key="DPAD_UP">&#x25B2;</div>
+<div id="dp-dn" class="btn dpad" data-key="DPAD_DN">&#x25BC;</div>
+<div id="dp-lf" class="btn dpad" data-key="DPAD_LF">&#x25C0;</div>
+<div id="dp-rt" class="btn dpad" data-key="DPAD_RT">&#x25B6;</div>
 
 <div id="btn-g" class="btn round" data-key="PICCONE">G</div>
 <div id="btn-a" class="btn round" data-key="ABBASSA">A</div>
@@ -91,7 +117,10 @@
 
 <script>
 const statusEl = document.getElementById('status');
-let lastSent = 0;
+const sensorBtn = document.getElementById('btn-sensors');
+const miraBtn = document.getElementById('btn-mira');
+const sparaBtn = document.getElementById('btn-spara');
+let lastSent = 0, aimLocked = false, fireLocked = false, lastFlick = 0;
 
 function sendCmd(payload) {
   fetch('/cmd?' + payload, { keepalive: true }).catch(() => {});
@@ -101,69 +130,89 @@ setInterval(() => {
   fetch('/ping').then(r => {
     if (r.ok) {
       statusEl.textContent = 'Connesso al Tablet \u265F';
-      statusEl.style.borderColor = '#00E676';
-      statusEl.style.color = '#00E676';
+      statusEl.classList.add('active-pill');
     }
   }).catch(() => {
-    statusEl.textContent = 'Riconnessione al Tablet...';
-    statusEl.style.borderColor = '#FF3D00';
-    statusEl.style.color = '#FFFFFF';
+    statusEl.textContent = 'Riconnessione...';
+    statusEl.classList.remove('active-pill');
   });
 }, 2000);
+
+function spawnParticles(x, y, type) {
+  const cfgs = {
+    MIRA:    { emojis: ['\uD83D\uDD25'], colors: ['#FF0000', '#FF6400', '#FFFF00'], count: 14 },
+    SPARA:   { emojis: ['\uD83D\uDD25'], colors: ['#FF0000', '#FF6400', '#FFFF00'], count: 14 },
+    ARMA_L:  { emojis: ['\uD83D\uDC0E'], colors: ['#FFD700'], count: 10 },
+    ARMA_R:  { emojis: ['\uD83D\uDC51', '\u2728'], colors: ['#FFD700', '#E040FB'], count: 14 },
+    DEFAULT: { emojis: ['\uD83C\uDFF3\uFE0F\u200D\uD83C\uDF08'], colors: ['#FF0018', '#FFA52C', '#FFFF41', '#008018', '#0000F9', '#86007D'], count: 16 }
+  };
+  const cfg = cfgs[type] || cfgs.DEFAULT;
+  for (let i = 0; i < cfg.count; i++) {
+    const p = document.createElement('div');
+    const isEmoji = (i % 4 === 0);
+    p.textContent = isEmoji ? cfg.emojis[i % cfg.emojis.length] : '';
+    p.style.cssText = `position:fixed;left:${x}px;top:${y}px;pointer-events:none;z-index:999;font-size:${isEmoji?24:0}px;width:${isEmoji?0:10}px;height:${isEmoji?0:10}px;border-radius:50%;background:${cfg.colors[i%cfg.colors.length]}`;
+    document.body.appendChild(p);
+    const a = Math.random() * Math.PI * 2, sp = 40 + Math.random() * 80;
+    const dx = Math.cos(a) * sp, dy = (type === 'MIRA' || type === 'SPARA') ? (-50 - Math.random() * 70) : (Math.sin(a) * sp);
+    p.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(0.4)`, opacity: 0 }], { duration: 520, easing: 'ease-out' }).onfinish = () => p.remove();
+  }
+}
 
 document.querySelectorAll('.btn').forEach(btn => {
   const key = btn.dataset.key;
   btn.addEventListener('touchstart', e => {
     e.preventDefault();
+    const t = e.changedTouches[0];
     btn.classList.add('active');
+    if (key === 'MIRA' && aimLocked) { aimLocked = false; miraBtn.classList.remove('locked'); }
+    if (key === 'SPARA' && fireLocked) { fireLocked = false; sparaBtn.classList.remove('locked'); }
     sendCmd('b=' + key + '&s=1');
+    if (!['DPAD_UP','DPAD_DN','DPAD_LF','DPAD_RT','MAPPA','MENU'].includes(key)) {
+      spawnParticles(t.clientX, t.clientY, key);
+    }
   }, { passive: false });
   btn.addEventListener('touchend', e => {
     e.preventDefault();
     btn.classList.remove('active');
+    if ((key === 'MIRA' && aimLocked) || (key === 'SPARA' && fireLocked)) return;
     sendCmd('b=' + key + '&s=0');
   }, { passive: false });
 });
 
-function setupStick(zoneId, baseId, knobId, prefix) {
-  const zone = document.getElementById(zoneId);
-  const base = document.getElementById(baseId);
-  const knob = document.getElementById(knobId);
+function setupStick(zoneId, baseId, knobId, prefix, expo, deadzone, maxR) {
+  const zone = document.getElementById(zoneId), base = document.getElementById(baseId), knob = document.getElementById(knobId);
   let activeId = null, cx = 0, cy = 0;
-  const maxR = 60;
-
+  const curve = v => {
+    const a = Math.abs(v);
+    if (a < deadzone) return 0;
+    return Math.sign(v) * Math.pow((a - deadzone) / (1 - deadzone), expo);
+  };
   zone.addEventListener('touchstart', e => {
     e.preventDefault();
     if (activeId !== null) return;
-    const t = e.changedTouches[0];
-    const rect = zone.getBoundingClientRect();
-    activeId = t.identifier;
-    cx = t.clientX - rect.left;
-    cy = t.clientY - rect.top;
+    const t = e.changedTouches[0], rect = zone.getBoundingClientRect();
+    activeId = t.identifier; cx = t.clientX - rect.left; cy = t.clientY - rect.top;
     base.style.left = cx + 'px'; base.style.top = cy + 'px';
     knob.style.left = cx + 'px'; knob.style.top = cy + 'px';
   }, { passive: false });
-
   zone.addEventListener('touchmove', e => {
     e.preventDefault();
     for (let t of e.changedTouches) {
       if (t.identifier === activeId) {
         const rect = zone.getBoundingClientRect();
-        let dx = (t.clientX - rect.left) - cx;
-        let dy = (t.clientY - rect.top) - cy;
+        let dx = (t.clientX - rect.left) - cx, dy = (t.clientY - rect.top) - cy;
         const dist = Math.hypot(dx, dy);
         if (dist > maxR) { dx *= maxR / dist; dy *= maxR / dist; }
-        knob.style.left = (cx + dx) + 'px';
-        knob.style.top = (cy + dy) + 'px';
+        knob.style.left = (cx + dx) + 'px'; knob.style.top = (cy + dy) + 'px';
         const now = Date.now();
         if (now - lastSent > 18) {
           lastSent = now;
-          sendCmd(prefix + 'x=' + (dx / maxR).toFixed(2) + '&' + prefix + 'y=' + (dy / maxR).toFixed(2));
+          sendCmd(prefix + 'x=' + curve(dx / maxR).toFixed(2) + '&' + prefix + 'y=' + curve(dy / maxR).toFixed(2));
         }
       }
     }
   }, { passive: false });
-
   const endTouch = e => {
     for (let t of e.changedTouches) {
       if (t.identifier === activeId) {
@@ -178,57 +227,54 @@ function setupStick(zoneId, baseId, knobId, prefix) {
   zone.addEventListener('touchcancel', endTouch, { passive: false });
 }
 
-setupStick('zone-left', 'base-left', 'knob-left', 'l');
-setupStick('zone-right', 'base-right', 'knob-right', 'r');
+setupStick('zone-left', 'base-left', 'knob-left', 'l', 1.5, 0.14, 60);
+setupStick('zone-right', 'base-right', 'knob-right', 'r', 1.25, 0.09, 70);
 
-
- function spawnParticles(x, y, type) {
-  const configs = {
-    MIRA:     { emojis: ['🔥'], colors: ['#FF0000', '#FF6400', '#FFFF00'], count: 14 },
-    SPARA:    { emojis: ['🔥'], colors: ['#FF0000', '#FF6400', '#FFFF00'], count: 14 },
-    ARMA_L:   { emojis: ['🐎'], colors: ['#FFD700'], count: 10 },
-    ARMA_R:   { emojis: ['👑', '✨'], colors: ['#FFD700', '#E040FB'], count: 14 },
-    DEFAULT:  { emojis: ['🏳️‍🌈'], colors: ['#FF0018', '#FFA52C', '#FFFF41', '#008018', '#0000F9', '#86007D'], count: 16 }
-  };
-  const cfg = configs[type] || configs.DEFAULT;
-
-  for (let i = 0; i < cfg.count; i++) {
-    const p = document.createElement('div');
-    const isEmoji = (i % 4 === 0 && cfg.emojis.length > 0);
-    p.textContent = isEmoji ? cfg.emojis[i % cfg.emojis.length] : '';
-    p.style.position = 'fixed';
-    p.style.left = x + 'px';
-    p.style.top = y + 'px';
-    p.style.pointerEvents = 'none';
-    p.style.zIndex = '999';
-    p.style.fontSize = isEmoji ? '24px' : '0px';
-    if (!isEmoji) {
-      p.style.width = '10px';
-      p.style.height = '10px';
-      p.style.borderRadius = '50%';
-      p.style.background = cfg.colors[i % cfg.colors.length];
-    }
-    document.body.appendChild(p);
-
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 40 + Math.random() * 80;
-    const dx = Math.cos(angle) * speed;
-    const dy = (type === 'MIRA' || type === 'SPARA') ? (-50 - Math.random() * 70) : (Math.sin(angle) * speed);
-
-    p.animate([
-      { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
-      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.4)`, opacity: 0 }
-    ], { duration: 550, easing: 'ease-out' }).onfinish = () => p.remove();
+// Attivazione Giroscopio iPhone + Tasti Volume (Mira a blocco + Raffica a blocco)
+sensorBtn.addEventListener('click', async () => {
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+    try { await DeviceMotionEvent.requestPermission(); } catch (e) {}
   }
-}
+  window.addEventListener('devicemotion', e => {
+    const rate = e.rotationRate ? e.rotationRate.alpha : 0;
+    const now = Date.now();
+    if (now - lastFlick > 450 && Math.abs(rate) > 190) {
+      lastFlick = now;
+      const key = rate > 0 ? 'ARMA_R' : 'ARMA_L';
+      sendCmd('b=' + key + '&s=1');
+      spawnParticles(window.innerWidth / 2, window.innerHeight * 0.15, key);
+    }
+  });
 
-document.querySelectorAll('.btn').forEach(btn => {
-  btn.addEventListener('touchstart', e => {
-    const t = e.changedTouches[0];
-    spawnParticles(t.clientX, t.clientY, btn.dataset.key);
-  }, { passive: true });
+  // Hack Audio Silenzioso per intercettare Volume Su (Raffica) e Volume Giù (Mira) su iOS
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  gain.gain.value = 0.0001;
+  osc.connect(gain); gain.connect(ctx.destination); osc.start();
+
+  const audio = document.createElement('audio');
+  audio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+  audio.loop = true;
+  audio.play().catch(() => {});
+  let lastVol = audio.volume;
+
+  audio.addEventListener('volumechange', () => {
+    if (audio.volume < lastVol) {
+      aimLocked = !aimLocked;
+      miraBtn.classList.toggle('locked', aimLocked);
+      sendCmd('b=MIRA&s=' + (aimLocked ? '1' : '0'));
+    } else if (audio.volume > lastVol) {
+      fireLocked = !fireLocked;
+      sparaBtn.classList.toggle('locked', fireLocked);
+      sendCmd('b=SPARA&s=' + (fireLocked ? '1' : '0'));
+    }
+    lastVol = audio.volume;
+  });
+
+  sensorBtn.textContent = 'Polso + Vol Attivi \u2713';
+  sensorBtn.classList.add('active-pill');
 });
-
 </script>
 </body>
 </html>
