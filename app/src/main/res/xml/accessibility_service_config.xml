@@ -3,6 +3,5 @@
     android:canPerformGestures="true"
     android:accessibilityEventTypes="typeAllMask"
     android:accessibilityFeedbackType="feedbackGeneric"
-    android:notificationTimeout="10"
-    android:description="Pad di Irene" />
+    android:notificationTimeout="10"/>
 
